@@ -29,6 +29,15 @@ CHAOS_VAR std::map<std::string, std::vector<int>> actionKeys = {
 	}},
 	{"hold look behind (c)", {26, 79}}
 };
+
+CHAOS_VAR std::map<std::string, std::string> actionDisplay = {
+	{"hold forwards", "жми вперед"},
+	{"hold backwards", "жми назад"},
+	{"hold left", "жми влево"},
+	{"hold right", "жми вправо"},
+	{"hold any movement key", "жми любую кнопку движения"},
+	{"hold look behind (c)", "жми оглянуться (с)"},
+};
 // clang-format on
 
 CHAOS_VAR int scaleForm          = 0;
@@ -46,15 +55,15 @@ static void ShowPopup()
 
 	if (opposite)
 		if (g_Random.GetRandomInt(0, 1) == 0)
-			message = "Simeon Says: Don't ";
+			message = "Симеон говорит: Не ";
 		else
 			message = "";
 	else if (g_Random.GetRandomInt(0, 1) == 0)
-		message = "Don't ";
+		message = "Не ";
 	else
-		message = "Simeon Says: ";
+		message = "Симеон говорит: ";
 
-	message.append(action);
+	message.append(actionDisplay[action]);
 
 	scaleForm = REQUEST_SCALEFORM_MOVIE("MP_BIG_MESSAGE_FREEMODE");
 	while (!HAS_SCALEFORM_MOVIE_LOADED(scaleForm))
