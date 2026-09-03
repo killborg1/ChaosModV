@@ -64,9 +64,9 @@ static void OnTick()
 		SCALEFORM_MOVIE_METHOD_ADD_PARAM_PLAYER_NAME_STRING("PAY RESPECTS");
 		char charBuf[64];
 		if (ms_TimeReserve != WAIT_TIME && ms_LastPressTick < currentTick - ms_MaxPressInterval)
-			sprintf_s(charBuf, "Press F\nFailure In: %.1fs", float(ms_TimeReserve) / 1000);
+			sprintf_s(charBuf, "Press F\nПровал через: %.1fс", float(ms_TimeReserve) / 1000);
 		else if (ms_TimeReserve != WAIT_TIME && ms_LastPressTick >= currentTick - ms_MaxPressInterval)
-			sprintf_s(charBuf, "Press F\nFailure In: %.1fs (Recovering)", float(ms_TimeReserve) / 1000);
+			sprintf_s(charBuf, "Press F\nПровал через: %.1fс (восст.)", float(ms_TimeReserve) / 1000);
 		else
 			sprintf_s(charBuf, "Press F");
 		SCALEFORM_MOVIE_METHOD_ADD_PARAM_PLAYER_NAME_STRING(charBuf);

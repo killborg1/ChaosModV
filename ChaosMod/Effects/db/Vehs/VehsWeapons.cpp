@@ -19,7 +19,7 @@ static void OnTick()
 	Ped player = PLAYER_PED_ID();
 	if (IS_PED_IN_ANY_VEHICLE(player, false))
 	{
-		DisplayHelpText("Press ~INPUT_VEH_ATTACK~ to shoot rockets from your vehicle.");
+		DisplayHelpText("Нажми ~INPUT_VEH_ATTACK~, чтобы стрелять ракетами из машины.");
 
 		// INPUT_VEH_ATTACK - Left MouseButton
 		if (IS_CONTROL_PRESSED(0, 69) || IS_CONTROL_JUST_RELEASED(0, 69))
