@@ -104,17 +104,17 @@ static void OnTick()
 
 		if (ms_TimeReserve != WAIT_TIME && speedms < minSpeed)
 		{
-			sprintf_s(charBuf, "Minimum: %s\nDetonation In: %.1fs", displayMinSpeed.c_str(),
+			sprintf_s(charBuf, "Мин.: %s\nВзрыв через: %.1fс", displayMinSpeed.c_str(),
 			          float(ms_TimeReserve) / 1000);
 		}
 		else if (ms_TimeReserve != WAIT_TIME && speedms > minSpeed)
 		{
-			sprintf_s(charBuf, "Minimum: %s\nDetonation In: %.1fs (Recovering)", displayMinSpeed.c_str(),
+			sprintf_s(charBuf, "Мин.: %s\nВзрыв через: %.1fс (восст.)", displayMinSpeed.c_str(),
 			          float(ms_TimeReserve) / 1000);
 		}
 		else
 		{
-			sprintf_s(charBuf, "Minimum: %s", displayMinSpeed.c_str());
+			sprintf_s(charBuf, "Мин.: %s", displayMinSpeed.c_str());
 		}
 		SCALEFORM_MOVIE_METHOD_ADD_PARAM_PLAYER_NAME_STRING(charBuf);
 		SCALEFORM_MOVIE_METHOD_ADD_PARAM_INT(overlaycolor);

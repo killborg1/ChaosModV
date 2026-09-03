@@ -7,13 +7,15 @@
 #include "Effects/Register/RegisterEffect.h"
 #include "Memory/Hooks/ScriptThreadRunHook.h"
 
-CHAOS_VAR const char *ms_TextPairs[] = { "Just kidding, keep playing",
-	                                     "lol u suck",
-	                                     "Did you really fall for that?",
-	                                     "~g~(No you're fine)",
-	                                     "Did this scare you?",
-	                                     "~r~FISSION MAILED",
-	                                     "ded" };
+CHAOS_VAR const char *ms_TextPairs[] = {
+	"Шучу, играй дальше",
+	"Лол, забайтили",
+	"Убедительно, правда?",
+	"~g~(Не, все норм)",
+	"Бу",
+	"~r~МИССИЯ НАВАЛЕНА",
+	"помер",
+};
 
 enum FakeDeathState
 {
@@ -217,7 +219,7 @@ static void OnStart()
 			ANIMPOSTFX_PLAY("DeathFailOut", 0, false);
 			BEGIN_SCALEFORM_MOVIE_METHOD(scaleForm, "SHOW_SHARD_WASTED_MP_MESSAGE");
 
-			SCALEFORM_MOVIE_METHOD_ADD_PARAM_PLAYER_NAME_STRING(isOnMission ? "~r~mission failed" : "~r~wasted");
+			SCALEFORM_MOVIE_METHOD_ADD_PARAM_PLAYER_NAME_STRING(isOnMission ? "~r~Миссия провалена" : "~r~Потрачено");
 			int chosenIndex = g_Random.GetRandomInt(0, sizeof(ms_TextPairs) / sizeof(ms_TextPairs[0]) - 1);
 			SCALEFORM_MOVIE_METHOD_ADD_PARAM_PLAYER_NAME_STRING(isOnMission ? playerDeathName
 			                                                                : ms_TextPairs[chosenIndex]);
