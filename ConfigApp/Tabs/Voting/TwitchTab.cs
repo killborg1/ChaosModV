@@ -1,4 +1,4 @@
-﻿using System.Windows;
+using System.Windows;
 using System.Windows.Controls;
 
 namespace ConfigApp.Tabs.Voting
@@ -36,7 +36,7 @@ namespace ConfigApp.Tabs.Voting
             {
                 HorizontalAlignment = HorizontalAlignment.Left,
                 VerticalAlignment = VerticalAlignment.Center,
-                Content = "Enable Twitch Voting"
+                Content = "Включить голосование Twitch"
             };
             m_EnableTwitchVoting.Click += (sender, eventArgs) =>
             {
@@ -45,19 +45,19 @@ namespace ConfigApp.Tabs.Voting
             PushRowElement(m_EnableTwitchVoting);
             PopRow();
 
-            PushRowSpacedPair("Channel Name", m_ChannelName = new TextBox()
+            PushRowSpacedPair("Название канала", m_ChannelName = new TextBox()
             {
                 Width = 120f,
                 Height = 20f
             });
-            PushRowSpacedPair("Username", m_UserName = new TextBox()
+            PushRowSpacedPair("Имя пользователя", m_UserName = new TextBox()
             {
                 Width = 120f,
                 Height = 20f
             });
             PopRow();
 
-            PushRowSpacedPair("OAuth Token", m_Token = new PasswordBox()
+            PushRowSpacedPair("OAuth-токен", m_Token = new PasswordBox()
             {
                 Width = 120f,
                 Height = 20f

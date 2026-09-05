@@ -1,4 +1,4 @@
-﻿using System.Windows;
+using System.Windows;
 using System.Windows.Controls;
 
 namespace ConfigApp.Tabs.Voting
@@ -44,9 +44,9 @@ namespace ConfigApp.Tabs.Voting
             headerGrid.SetRowHeight(new GridLength(80f));
             headerGrid.PushRowElement(new TextBlock()
             {
-                Text = "This feature allows viewers to vote for an effect from a collection of random ones each time the timer" +
-                " runs out by making use of respective platform's chat feature.\nThere are specific options you can / must configure below." +
-                "\nConsult the \"chaosmod/README/voting/voting.txt\" file for more information.",
+                Text = "Эта функция позволяет зрителям голосовать за один из случайно выбранных эффектов каждый раз, когда заканчивается таймер," +
+                " используя чат выбранной платформы.\nНиже находятся необходимые настройки." +
+                "\nПодробнее: \"chaosmod/README/voting/voting.txt\".",
                 HorizontalAlignment = HorizontalAlignment.Center,
                 VerticalAlignment = VerticalAlignment.Center
             });
@@ -56,7 +56,7 @@ namespace ConfigApp.Tabs.Voting
             {
                 HorizontalAlignment = HorizontalAlignment.Center,
                 VerticalAlignment = VerticalAlignment.Center,
-                Content = "Enable Voting"
+                Content = "Включить голосование"
             };
             m_EnableVoting.Click += (sender, eventArgs) =>
             {
@@ -74,28 +74,28 @@ namespace ConfigApp.Tabs.Voting
             var bodyGrid = new ChaosGrid();
             SetupSettingsGrid(bodyGrid);
 
-            bodyGrid.PushRowSpacedPair("Voting Overlay Mode", m_OverlayMode = new ComboBox()
+            bodyGrid.PushRowSpacedPair("Режим отображения голосования", m_OverlayMode = new ComboBox()
             {
                 ItemsSource = new string[]
                 {
-                    "Chat Messages",
-                    "In-Game Overlay",
+                    "Сообщения в чате",
+                    "Оверлей в игре",
                     "OBS Overlay"
                 }
             });
-            bodyGrid.PushRowSpacedPair("Enable \"Random Effect\" voteable option", m_EnableRandomEffect = Utils.GenerateCommonCheckBox());
+            bodyGrid.PushRowSpacedPair("Добавить вариант «Случайный эффект»", m_EnableRandomEffect = Utils.GenerateCommonCheckBox());
             bodyGrid.PopRow();
 
-            bodyGrid.PushRowSpacedPair("Only enable chat voting X seconds before new effect triggers\n" +
-                "(Keep at 0 to allow chat to immediately vote, value can't be 1)", m_SecsBeforeVoting = Utils.GenerateCommonNumericOnlyTextBox());
-            bodyGrid.PushRowSpacedPair("Limit voting to usernames (separated by , )", m_PermittedUserNames = new TextBox()
+            bodyGrid.PushRowSpacedPair("Разрешать голосование в чате за X секунд до нового эффекта\n" +
+                "(0 — голосовать можно сразу; значение 1 недопустимо)", m_SecsBeforeVoting = Utils.GenerateCommonNumericOnlyTextBox());
+            bodyGrid.PushRowSpacedPair("Разрешить голосование только этим пользователям (через , )", m_PermittedUserNames = new TextBox()
             {
                 Width = 200f,
                 Height = 20f
             });
             bodyGrid.PopRow();
 
-            bodyGrid.PushRowSpacedPair("Use character as prefix for voteable options", m_VoteablePrefix = new TextBox()
+            bodyGrid.PushRowSpacedPair("Использовать символ перед номером варианта", m_VoteablePrefix = new TextBox()
             {
                 Width = 40f,
                 Height = 20f,
@@ -109,7 +109,7 @@ namespace ConfigApp.Tabs.Voting
 
             PushRowElement(new TextBlock()
             {
-                Text = "---------- Proportional Voting Mode ----------",
+                Text = "---------- Пропорциональное голосование ----------",
                 HorizontalAlignment = HorizontalAlignment.Center
             });
             PopRow();
@@ -118,8 +118,8 @@ namespace ConfigApp.Tabs.Voting
             SetupSettingsGrid(footerGrid);
 
             footerGrid.SetRowHeight(new GridLength(20f));
-            footerGrid.PushRowSpacedPair("Enable proportional voting mode", m_EnableProportionalVoting = Utils.GenerateCommonCheckBox());
-            footerGrid.PushRowSpacedPair("Include initial chance in evaluation", m_EnableProportionalVotingRetainInitialChance = Utils.GenerateCommonCheckBox());
+            footerGrid.PushRowSpacedPair("Включить пропорциональное голосование", m_EnableProportionalVoting = Utils.GenerateCommonCheckBox());
+            footerGrid.PushRowSpacedPair("Учитывать исходный шанс эффекта", m_EnableProportionalVotingRetainInitialChance = Utils.GenerateCommonCheckBox());
 
             m_Grids.Add(footerGrid.Grid);
 

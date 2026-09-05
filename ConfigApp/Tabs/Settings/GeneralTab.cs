@@ -1,4 +1,4 @@
-﻿using System.Windows;
+using System.Windows;
 using System.Windows.Controls;
 
 namespace ConfigApp.Tabs.Settings
@@ -29,24 +29,24 @@ namespace ConfigApp.Tabs.Settings
             grid.PushNewColumn(new GridLength(10f));
             grid.PushNewColumn(new GridLength());
 
-            grid.PushRowSpacedPair("Disable mod on startup by default", m_DisableModOnStartup = Utils.GenerateCommonCheckBox());
-            grid.PushRowSpacedPair("Max amount of simultaneously running effects", m_MaxRunningEffects = Utils.GenerateCommonNumericOnlyTextBox(2));
+            grid.PushRowSpacedPair("Отключать мод при запуске", m_DisableModOnStartup = Utils.GenerateCommonCheckBox());
+            grid.PushRowSpacedPair("Максимум одновременно активных эффектов", m_MaxRunningEffects = Utils.GenerateCommonNumericOnlyTextBox(2));
             grid.PopRow();
 
-            grid.PushRowSpacedPair("Don't draw timer bar", m_DisableDrawTimer = Utils.GenerateCommonCheckBox());
-            grid.PushRowSpacedPair("Don't draw effect text", m_DisableDrawEffectText = Utils.GenerateCommonCheckBox());
+            grid.PushRowSpacedPair("Не показывать полосу таймера", m_DisableDrawTimer = Utils.GenerateCommonCheckBox());
+            grid.PushRowSpacedPair("Не показывать названия эффектов", m_DisableDrawEffectText = Utils.GenerateCommonCheckBox());
             grid.PopRow();
 
-            grid.PushRowSpacedPair("Random Seed (Leave empty for random seed every time)", m_RandomSeed = new TextBox()
+            grid.PushRowSpacedPair("Seed генератора (оставьте пустым для случайного значения)", m_RandomSeed = new TextBox()
             {
                 Width = 200f,
                 Height = 20f
             });
-            grid.PushRowSpacedPair("Enable effect group weighting", m_EnableEffectGroupWeighting = Utils.GenerateCommonCheckBox());
+            grid.PushRowSpacedPair("Учитывать вес групп эффектов", m_EnableEffectGroupWeighting = Utils.GenerateCommonCheckBox());
             grid.PopRow();
 
-            grid.PushRowSpacedPair("Show mod splash texts", m_EnableModSplashTexts = Utils.GenerateCommonCheckBox());
-            grid.PushRowSpacedPair("Allow prevention of repetitive mission fails (Failsafe)", m_EnableFailsafe = Utils.GenerateCommonCheckBox());
+            grid.PushRowSpacedPair("Показывать стартовые надписи мода", m_EnableModSplashTexts = Utils.GenerateCommonCheckBox());
+            grid.PushRowSpacedPair("Защита от повторяющихся провалов миссий (Failsafe)", m_EnableFailsafe = Utils.GenerateCommonCheckBox());
             grid.PopRow();
 
             scrollViewer.Content = grid.Grid;

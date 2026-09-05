@@ -1,4 +1,4 @@
-﻿using System.Collections.ObjectModel;
+using System.Collections.ObjectModel;
 using System.IO;
 using System.Net.Http;
 using System.Security.Cryptography;
@@ -30,9 +30,9 @@ namespace ConfigApp.Tabs
         }
         private readonly Dictionary<SortingMode, string> m_SortingModeLabels = new()
         {
-            { SortingMode.Name, "Name" },
-            { SortingMode.LastUpdated, "Last Updated" },
-            { SortingMode.Author, "Author" }
+            { SortingMode.Name, "Название" },
+            { SortingMode.LastUpdated, "Обновлено" },
+            { SortingMode.Author, "Автор" }
         };
         private SortingMode m_SortingMode = SortingMode.Name;
 
@@ -136,9 +136,9 @@ namespace ConfigApp.Tabs
 
                 var submissionItem = new WorkshopSubmissionItem(id)
                 {
-                    Name = getDataItem<string>(submissionData.name, "No Name"),
-                    Author = getDataItem<string>(submissionData.author, "No Author"),
-                    Description = getDataItem<string>(submissionData.description, "No Description"),
+                    Name = getDataItem<string>(submissionData.name, "Без названия"),
+                    Author = getDataItem<string>(submissionData.author, "Автор не указан"),
+                    Description = getDataItem<string>(submissionData.description, "Нет описания"),
                     Version = $"v{version}",
                     LastUpdated = lastUpdated,
                     Sha256 = sha256,
@@ -189,7 +189,7 @@ namespace ConfigApp.Tabs
 
                 if (!File.Exists($"{directory}/metadata.json"))
                 {
-                    MessageBox.Show($"Local submission \"{id}\" is missing a metadata.json.", "ChaosModV", MessageBoxButton.OK, MessageBoxImage.Warning);
+                    MessageBox.Show($"У локальной работы \"{id}\" отсутствует metadata.json.", "ChaosModV", MessageBoxButton.OK, MessageBoxImage.Warning);
                     continue;
                 }
 
@@ -206,7 +206,7 @@ namespace ConfigApp.Tabs
                 }
                 catch (Exception exception) when (exception is JsonException || exception is ZstdException)
                 {
-                    MessageBox.Show($"Local submission \"{id}\" has a corrupt metadata.json.", "ChaosModV", MessageBoxButton.OK, MessageBoxImage.Warning);
+                    MessageBox.Show($"У локальной работы \"{id}\" повреждён metadata.json.", "ChaosModV", MessageBoxButton.OK, MessageBoxImage.Warning);
                     continue;
                 }
             }
@@ -241,7 +241,7 @@ namespace ConfigApp.Tabs
 
                 var submissionsResult = await httpClient.GetAsync($"{domain}/workshop/fetch_submissions");
                 if (!submissionsResult.IsSuccessStatusCode)
-                    MessageBox.Show("Remote server provided no master submissions file! Can not fetch available submissions.", "ChaosModV", MessageBoxButton.OK, MessageBoxImage.Error);
+                    MessageBox.Show("Сервер не предоставил основной файл работ. Не удалось получить список.", "ChaosModV", MessageBoxButton.OK, MessageBoxImage.Error);
                 else
                 {
                     var submissionsCompressedResult = await submissionsResult.Content.ReadAsByteArrayAsync();
@@ -254,15 +254,15 @@ namespace ConfigApp.Tabs
             }
             catch (HttpRequestException)
             {
-                MessageBox.Show("Error occured while trying to fetch submissions from server! Please try again!", "ChaosModV", MessageBoxButton.OK, MessageBoxImage.Error);
+                MessageBox.Show("Ошибка при получении работ с сервера. Попробуйте ещё раз!", "ChaosModV", MessageBoxButton.OK, MessageBoxImage.Error);
             }
             catch (InvalidOperationException)
             {
-                MessageBox.Show($"Specified workshop URL ({domain}) is invalid!", "ChaosModV", MessageBoxButton.OK, MessageBoxImage.Error);
+                MessageBox.Show($"Указан неверный адрес мастерской ({domain})!", "ChaosModV", MessageBoxButton.OK, MessageBoxImage.Error);
             }
             catch (Exception exception) when (exception is JsonException || exception is ZstdException)
             {
-                MessageBox.Show("Remote server provided a malformed master submissions file! Can not fetch available submissions.", "ChaosModV", MessageBoxButton.OK, MessageBoxImage.Error);
+                MessageBox.Show("Сервер вернул повреждённый основной файл работ. Не удалось получить список.", "ChaosModV", MessageBoxButton.OK, MessageBoxImage.Error);
             }
         }
 
@@ -312,7 +312,7 @@ namespace ConfigApp.Tabs
             {
                 HorizontalAlignment = HorizontalAlignment.Left,
                 Margin = new Thickness(2f, 3f, 0f, 0f),
-                Text = "Sort By:"
+                Text = "Сортировка:"
             };
             headerGrid.Children.Add(sortingModeText);
             var sortingModeBox = new ComboBox()
@@ -332,7 +332,7 @@ namespace ConfigApp.Tabs
                 VerticalAlignment = VerticalAlignment.Center,
                 Margin = new Thickness(165f, 0f, 0f, 0f),
                 IsChecked = true,
-                Content = "Show installed first"
+                Content = "Сначала установленные"
             };
             m_SortIntalledFirstToggle.Click += (sender, eventArgs) => { SortSubmissionItems(); };
             headerGrid.Children.Add(m_SortIntalledFirstToggle);
@@ -342,7 +342,7 @@ namespace ConfigApp.Tabs
                 HorizontalAlignment = HorizontalAlignment.Right,
                 Width = 250f,
                 Margin = new Thickness(0f, 0f, 70f, 0f),
-                Watermark = "Search",
+                Watermark = "Поиск",
                 KeepWatermarkOnGotFocus = true
             };
             m_SearchBox.TextChanged += OnTextChangeSearch;
@@ -353,7 +353,7 @@ namespace ConfigApp.Tabs
                 HorizontalAlignment = HorizontalAlignment.Right,
                 Width = 25f,
                 Margin = new Thickness(0f, 0f, 35f, 0f),
-                ToolTip = "Settings",
+                ToolTip = "Настройки",
                 FontFamily = new FontFamily("Wingdings"),
                 Content = new TextBlock()
                 {
@@ -368,7 +368,7 @@ namespace ConfigApp.Tabs
             {
                 HorizontalAlignment = HorizontalAlignment.Right,
                 Width = 25f,
-                ToolTip = "Refresh",
+                ToolTip = "Обновить",
                 Content = new TextBlock()
                 {
                     Text = "⟳",
@@ -415,7 +415,7 @@ namespace ConfigApp.Tabs
                         <Image Grid.Row=""0"" Grid.Column=""0"" Width=""20"" Height=""20"" HorizontalAlignment=""Left"" Source=""{Binding SubmissionIcon}"" />
                         <TextBlock Grid.Row=""0"" Grid.Column=""1"" TextWrapping=""Wrap"" TextTrimming=""CharacterEllipsis"">
                             <TextBlock.Text>
-                                <MultiBinding StringFormat=""{}{0}&#x0a;By {1}"">
+                                <MultiBinding StringFormat=""{}{0}&#x0a;Автор: {1}"">
                                     <Binding Path=""Name"" />
                                     <Binding Path=""Author"" />
                                 </MultiBinding>

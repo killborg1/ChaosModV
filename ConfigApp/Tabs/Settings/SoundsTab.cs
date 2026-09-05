@@ -1,4 +1,4 @@
-﻿using System.Windows;
+using System.Windows;
 using System.Windows.Controls;
 
 namespace ConfigApp.Tabs.Settings
@@ -22,7 +22,7 @@ namespace ConfigApp.Tabs.Settings
             grid.PushNewColumn(new GridLength(10f));
             grid.PushNewColumn(new GridLength());
 
-            grid.PushRowSpacedPair("Use legacy MCI for effect sounds", m_UseMCI = Utils.GenerateCommonCheckBox());
+            grid.PushRowSpacedPair("Использовать устаревший MCI для звуков эффектов", m_UseMCI = Utils.GenerateCommonCheckBox());
 
             scrollViewer.Content = grid.Grid;
 

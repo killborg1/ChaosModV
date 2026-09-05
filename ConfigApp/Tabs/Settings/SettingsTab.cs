@@ -1,4 +1,4 @@
-﻿using System.Windows;
+using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Media;
 
@@ -8,11 +8,11 @@ namespace ConfigApp.Tabs.Settings
     {
         private readonly Dictionary<string, Tab> m_Tabs = new()
         {
-            { "General", new GeneralTab() },
-            { "Modes", new ModesTab() },
-            { "Shortcuts", new ShortcutsTab() },
-            { "Colors", new ColorsTab() },
-            { "Sounds", new SoundsTab() }
+            { "Основные", new GeneralTab() },
+            { "Режимы", new ModesTab() },
+            { "Горячие клавиши", new ShortcutsTab() },
+            { "Цвета", new ColorsTab() },
+            { "Звуки", new SoundsTab() }
         };
 
         protected override void InitContent()

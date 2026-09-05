@@ -1,4 +1,4 @@
-﻿using System.ComponentModel;
+using System.ComponentModel;
 using System.Diagnostics;
 using System.Drawing;
 using System.IO;
@@ -76,26 +76,26 @@ namespace ConfigApp.Workshop
                 switch (value)
                 {
                 case SubmissionInstallState.NotInstalled:
-                    InstallButtonText = "Install";
+                    InstallButtonText = "Установить";
                     InstallButtonEnabled = !IsAlien;
                     SettingsButtonVisibility = Visibility.Hidden;
                     break;
                 case SubmissionInstallState.Installed:
-                    InstallButtonText = "Remove";
+                    InstallButtonText = "Удалить";
                     InstallButtonEnabled = true;
                     SettingsButtonVisibility = Visibility.Visible;
                     break;
                 case SubmissionInstallState.Installing:
-                    InstallButtonText = "Installing";
+                    InstallButtonText = "Установка...";
                     InstallButtonEnabled = false;
                     break;
                 case SubmissionInstallState.UpdateAvailable:
-                    InstallButtonText = "Update";
+                    InstallButtonText = "Обновить";
                     InstallButtonEnabled = !IsAlien;
                     SettingsButtonVisibility = Visibility.Visible;
                     break;
                 case SubmissionInstallState.Removing:
-                    InstallButtonText = "Removing";
+                    InstallButtonText = "Удаление...";
                     InstallButtonEnabled = false;
                     break;
                 }
@@ -111,7 +111,7 @@ namespace ConfigApp.Workshop
         {
             get => new WorkshopInstallHandler(this);
         }
-        public string InstallButtonText { get; private set; } = "Install";
+        public string InstallButtonText { get; private set; } = "Установить";
         public bool InstallButtonEnabled { get; private set; } = true;
 
         public ICommand InfoButtonCommand

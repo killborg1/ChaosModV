@@ -1,4 +1,4 @@
-﻿using System.Windows;
+using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Markup;
 
@@ -18,8 +18,8 @@ namespace ConfigApp.Tabs
             PushNewColumn(new GridLength(1f, GridUnitType.Star));
             SetRowHeight(new GridLength(80f));
 
-            PushRowTextBlock("Meta effects modify various aspects of mod itself on a regular basis to add more variety." +
-                "\nThey are not a part of the normal effects pool; instead, they are automatically dispatched by the mod on a fixed interval (configurable below).");
+            PushRowTextBlock("Мета-эффекты регулярно изменяют различные аспекты мода, добавляя разнообразие." +
+                "\nОни не входят в обычный пул эффектов: мод запускает их автоматически через заданный интервал (настраивается ниже).");
             PopRow();
 
             SetRowHeight(new GridLength(1f, GridUnitType.Star));
@@ -34,13 +34,13 @@ namespace ConfigApp.Tabs
             settingsGrid.PushNewColumn(new GridLength(10f));
             settingsGrid.PushNewColumn(new GridLength());
 
-            settingsGrid.PushRowSpacedPair("How often should a new meta start (in seconds)?", m_MetaEffectDispatchTimer = Utils.GenerateCommonNumericOnlyTextBox());
+            settingsGrid.PushRowSpacedPair("Как часто запускать новый мета-эффект (сек.)?", m_MetaEffectDispatchTimer = Utils.GenerateCommonNumericOnlyTextBox());
             settingsGrid.PopRow();
 
-            settingsGrid.PushRowSpacedPair("How long should meta effects last (in seconds)?", m_MetaEffectDuration = Utils.GenerateCommonNumericOnlyTextBox());
+            settingsGrid.PushRowSpacedPair("Сколько должны длиться мета-эффекты (сек.)?", m_MetaEffectDuration = Utils.GenerateCommonNumericOnlyTextBox());
             settingsGrid.PopRow();
 
-            settingsGrid.PushRowSpacedPair("How long should short timed meta effects last (in seconds)?", m_MetaEffectShortDuration = Utils.GenerateCommonNumericOnlyTextBox());
+            settingsGrid.PushRowSpacedPair("Сколько должны длиться короткие мета-эффекты (сек.)?", m_MetaEffectShortDuration = Utils.GenerateCommonNumericOnlyTextBox());
             settingsGrid.PopRow();
 
             grid.PushRowElement(settingsGrid.Grid);

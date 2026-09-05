@@ -1,4 +1,4 @@
-﻿using System.Windows;
+using System.Windows;
 using System.Windows.Controls;
 
 namespace ConfigApp.Tabs.Settings
@@ -26,16 +26,16 @@ namespace ConfigApp.Tabs.Settings
             grid.PushNewColumn(new GridLength(10f));
             grid.PushNewColumn(new GridLength());
 
-            grid.PushRowSpacedPair("Enable toggle mod shortcut (CTRL + L)", m_EnableToggleModShortcut = Utils.GenerateCommonCheckBox());
-            grid.PushRowSpacedPair("Enable clear active effects shortcut (CTRL + -)", m_EnableClearActiveEffectsShortcut = Utils.GenerateCommonCheckBox());
+            grid.PushRowSpacedPair("Включить клавишу вкл./выкл. мода (CTRL + L)", m_EnableToggleModShortcut = Utils.GenerateCommonCheckBox());
+            grid.PushRowSpacedPair("Включить очистку активных эффектов (CTRL + -)", m_EnableClearActiveEffectsShortcut = Utils.GenerateCommonCheckBox());
             grid.PopRow();
 
-            grid.PushRowSpacedPair("Enable pause timer shortcut (CTRL + .)", m_EnablePauseTimerShortcut = Utils.GenerateCommonCheckBox());
-            grid.PushRowSpacedPair("Enable effects menu (allows you to choose effects manually, CTRL + ,)", m_EnableEffectsMenu = Utils.GenerateCommonCheckBox());
+            grid.PushRowSpacedPair("Включить паузу таймера (CTRL + .)", m_EnablePauseTimerShortcut = Utils.GenerateCommonCheckBox());
+            grid.PushRowSpacedPair("Включить меню эффектов (ручной запуск, CTRL + ,)", m_EnableEffectsMenu = Utils.GenerateCommonCheckBox());
             grid.PopRow();
 
             grid.PushRowEmptyPair();
-            grid.PushRowSpacedPair("Enable black screen softlock prevention shortcut (CTRL + SHIFT + K)", m_EnableAntiSoftlockShortcut = Utils.GenerateCommonCheckBox());
+            grid.PushRowSpacedPair("Включить защиту от зависания на чёрном экране (CTRL + SHIFT + K)", m_EnableAntiSoftlockShortcut = Utils.GenerateCommonCheckBox());
             grid.PopRow();
 
             scrollViewer.Content = grid.Grid;

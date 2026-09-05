@@ -1,4 +1,4 @@
-﻿using System.Windows;
+using System.Windows;
 using System.Windows.Controls;
 
 namespace ConfigApp.Tabs
@@ -25,25 +25,25 @@ namespace ConfigApp.Tabs
             PushNewColumn(new GridLength(310f));
             PushNewColumn(new GridLength(85f));
 
-            PushRowPair("Visit the mod page for more information", GenerateInfoButton("GTA5-Mods", (sender, eventArgs) =>
+            PushRowPair("Открыть страницу мода", GenerateInfoButton("GTA5-Mods", (sender, eventArgs) =>
             {
                 Utils.OpenURL("https://www.gta5-mods.com/scripts/chaos-mod-v");
             }));
             PopRow();
 
-            PushRowPair("Enjoying the mod? Buy me a coffee! :)", GenerateInfoButton("PayPal", (sender, eventArgs) =>
+            PushRowPair("Нравится мод? Поддержите автора :)", GenerateInfoButton("PayPal", (sender, eventArgs) =>
             {
                 Utils.OpenURL("https://paypal.me/EmrCue");
             }));
             PopRow();
 
-            PushRowPair("Want to contribute to the mod? It's open source!", GenerateInfoButton("GitHub", (sender, eventArgs) =>
+            PushRowPair("Хотите помочь разработке? Исходный код открыт!", GenerateInfoButton("GitHub", (sender, eventArgs) =>
             {
                 Utils.OpenURL("https://github.com/gta-chaos-mod/ChaosModV");
             }));
             PopRow();
 
-            PushRowPair("Join our Discord for announcements, support and more!", GenerateInfoButton("Discord", (sender, eventArgs) =>
+            PushRowPair("Присоединиться к Discord: новости, помощь и другое", GenerateInfoButton("Discord", (sender, eventArgs) =>
             {
                 Utils.OpenURL("https://discord.gg/w2tDeKVaF9");
             }));

@@ -1,4 +1,4 @@
-﻿using System.Windows;
+using System.Windows;
 using System.Windows.Controls;
 
 namespace ConfigApp.Tabs.Voting
@@ -33,7 +33,7 @@ namespace ConfigApp.Tabs.Voting
             PushRowEmpty();
             PushRowExpandElement(new TextBlock()
             {
-                Text = "NOTE: This is still an experimental feature!",
+                Text = "ВНИМАНИЕ: это экспериментальная функция!",
                 HorizontalAlignment = HorizontalAlignment.Left
             });
             PopRow();
@@ -45,7 +45,7 @@ namespace ConfigApp.Tabs.Voting
             {
                 HorizontalAlignment = HorizontalAlignment.Left,
                 VerticalAlignment = VerticalAlignment.Center,
-                Content = "Enable Discord Voting"
+                Content = "Включить голосование Discord"
             };
             m_EnableDiscordVoting.Click += (sender, eventArgs) =>
             {
@@ -54,7 +54,7 @@ namespace ConfigApp.Tabs.Voting
             PushRowElement(m_EnableDiscordVoting);
             PopRow();
 
-            PushRowSpacedPair("Bot Token", m_Token = new PasswordBox()
+            PushRowSpacedPair("Токен бота", m_Token = new PasswordBox()
             {
                 Width = 120f,
                 Height = 20f
@@ -66,13 +66,13 @@ namespace ConfigApp.Tabs.Voting
             PushRowEmpty();
             PushRowExpandElement(new TextBlock()
             {
-                Text = "The options below are only required if you want bot messages\n" +
-                    "(e.g. if you have the \"Chat Messages\" voting overlay mode option set)"
+                Text = "Параметры ниже нужны только для сообщений от бота\n" +
+                    "(например, если выбран режим отображения «Сообщения в чате»)"
             });
             PopRow();
 
-            PushRowSpacedPair("Server ID", m_GuildId = Utils.GenerateCommonNumericOnlyTextBox(default, 125f, 20f));
-            PushRowSpacedPair("Channel ID", m_ChannelId = Utils.GenerateCommonNumericOnlyTextBox(default, 125f, 20f));
+            PushRowSpacedPair("ID сервера", m_GuildId = Utils.GenerateCommonNumericOnlyTextBox(default, 125f, 20f));
+            PushRowSpacedPair("ID канала", m_ChannelId = Utils.GenerateCommonNumericOnlyTextBox(default, 125f, 20f));
 
             SetElementsEnabled(false);
         }

@@ -1,4 +1,4 @@
-﻿using System.Windows;
+using System.Windows;
 using System.Windows.Input;
 
 namespace ConfigApp.Workshop
@@ -21,13 +21,13 @@ namespace ConfigApp.Workshop
 
         public void Execute(object? parameter)
         {
-            MessageBox.Show($@"Name: {m_SubmissionItem.Name}
-Author: {m_SubmissionItem.Author}
-Version: {m_SubmissionItem.Version}
-Id: {m_SubmissionItem.Id}
+            MessageBox.Show($@"Название: {m_SubmissionItem.Name}
+Автор: {m_SubmissionItem.Author}
+Версия: {m_SubmissionItem.Version}
+ID: {m_SubmissionItem.Id}
 SHA256: {m_SubmissionItem.Sha256}
 
-Description: {m_SubmissionItem.Description}", "Submission Info", MessageBoxButton.OK, MessageBoxImage.None);
+Описание: {m_SubmissionItem.Description}", "Информация о работе", MessageBoxButton.OK, MessageBoxImage.None);
         }
     }
 }

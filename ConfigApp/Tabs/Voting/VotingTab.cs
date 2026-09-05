@@ -1,4 +1,4 @@
-﻿using System.Windows;
+using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Media;
 
@@ -8,7 +8,7 @@ namespace ConfigApp.Tabs.Voting
     {
         private readonly Dictionary<string, Tab> m_Tabs = new()
         {
-            { "General", new GeneralTab() },
+            { "Основные", new GeneralTab() },
             { "Twitch", new TwitchTab() },
             { "Discord", new DiscordTab() }
         };

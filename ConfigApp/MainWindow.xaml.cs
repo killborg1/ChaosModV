@@ -1,4 +1,4 @@
-﻿using System.IO;
+using System.IO;
 using System.Net.Http;
 using System.Windows;
 using System.Windows.Controls;
@@ -17,10 +17,10 @@ namespace ConfigApp
         private readonly Dictionary<string, Tab> m_Tabs = new()
         {
             //{ "Meta", new MetaTab() },
-            { "Settings", new SettingsTab() },
-            { "Voting", new VotingTab() },
-            { "Workshop", new WorkshopTab() },
-            { "More", new MoreTab() }
+            { "Настройки", new SettingsTab() },
+            { "Голосование", new VotingTab() },
+            { "Мастерская", new WorkshopTab() },
+            { "Ещё", new MoreTab() }
         };
         private readonly Dictionary<string, TabItem> m_TabItems = new();
 
@@ -105,8 +105,8 @@ namespace ConfigApp
             }
             catch (Exception e) when (e is UnauthorizedAccessException || e is FileNotFoundException)
             {
-                MessageBox.Show("No permissions to write in the current directory. Try to either run the program with admin privileges or allow write access to the current directory.",
-                    "No Write Access", MessageBoxButton.OK, MessageBoxImage.Error);
+                MessageBox.Show("Нет прав на запись в текущую папку. Запустите программу с правами администратора или разрешите запись в эту папку.",
+                    "Нет доступа на запись", MessageBoxButton.OK, MessageBoxImage.Error);
 
                 Application.Current.Shutdown();
             }
@@ -138,11 +138,11 @@ namespace ConfigApp
                 if (Info.VERSION != newVersion)
                     update_available_button.Visibility = Visibility.Visible;
                 else
-                    update_available_label.Text = "You are on the newest version of the mod!";
+                    update_available_label.Text = "У вас установлена последняя версия мода!";
             }
             catch (HttpRequestException)
             {
-                update_available_label.Text = "Unable to check for new updates!";
+                update_available_label.Text = "Не удалось проверить наличие обновлений!";
             }
         }
 
@@ -155,9 +155,11 @@ namespace ConfigApp
                 m_EffectDataMap?.Add(effectId, effectData);
             }
 
+                        if (EffectsMap.TryGetValue(effectId, out var builtInInfo) && string.IsNullOrWhiteSpace(effectData.CustomName))
+                effectData.CustomName = RussianEffectNames.Get(effectId, builtInInfo.Name);
+
             return effectData;
         }
-
         private void ParseConfigFile()
         {
             // Meta Effects
@@ -228,14 +230,14 @@ namespace ConfigApp
             m_TreeMenuItemsMap = new Dictionary<string, TreeMenuItem>();
             m_TreeMenuItemsAll = new List<TreeMenuItem>();
 
-            var playerParentItem = new TreeMenuItem("Player");
-            var vehicleParentItem = new TreeMenuItem("Vehicle");
-            var pedsParentItem = new TreeMenuItem("Peds");
-            var screenParentItem = new TreeMenuItem("Screen");
-            var timeParentItem = new TreeMenuItem("Time");
-            var weatherParentItem = new TreeMenuItem("Weather");
-            var miscParentItem = new TreeMenuItem("Misc");
-            var metaParentItem = new TreeMenuItem("Meta");
+            var playerParentItem = new TreeMenuItem("Игрок");
+            var vehicleParentItem = new TreeMenuItem("Транспорт");
+            var pedsParentItem = new TreeMenuItem("Персонажи");
+            var screenParentItem = new TreeMenuItem("Экран");
+            var timeParentItem = new TreeMenuItem("Время");
+            var weatherParentItem = new TreeMenuItem("Погода");
+            var miscParentItem = new TreeMenuItem("Разное");
+            var metaParentItem = new TreeMenuItem("Мета");
 
             var sortedEffects = new SortedDictionary<string, (string EffectId, EffectCategory EffectCategory)>();
 
@@ -244,12 +246,12 @@ namespace ConfigApp
                 if (pair.Value.Name is null)
                     continue;
 
-                sortedEffects.Add(pair.Value.Name, (EffectId: pair.Key, pair.Value.EffectCategory));
+                sortedEffects.Add(RussianEffectNames.Get(pair.Key, pair.Value.Name) + "\u0001" + pair.Key, (EffectId: pair.Key, pair.Value.EffectCategory));
             }
 
             foreach (var effect in sortedEffects)
             {
-                var effectName = effect.Key;
+                var effectName = effect.Key.Split('\u0001')[0];
                 var effectMisc = effect.Value;
                 var effectData = GetEffectData(effectMisc.EffectId);
 
@@ -375,8 +377,8 @@ namespace ConfigApp
                 || OptionsManager.EffectsFile.FoundFilePath == "effects.ini")
             {
                 oldIniFilesExist = true;
-                if (MessageBox.Show("Config files reside inside the configs/ subdirectory now. Clicking OK will move the config files there. " +
-                    "If you want to play older versions of the mod you will have to move them back. Continue?", "ChaosModV", MessageBoxButton.OKCancel, MessageBoxImage.Warning)
+                if (MessageBox.Show("Теперь файлы настроек находятся в подпапке configs/. Нажмите OK, чтобы переместить их туда. " +
+                    "Если захотите запускать старые версии мода, файлы придётся вернуть обратно. Продолжить?", "ChaosModV", MessageBoxButton.OKCancel, MessageBoxImage.Warning)
                     != MessageBoxResult.OK)
                     return;
             }
@@ -385,8 +387,8 @@ namespace ConfigApp
                 || OptionsManager.EffectsFile.FoundFilePath == "configs/effects.ini")
             {
                 oldIniFilesExist = true;
-                if (MessageBox.Show("WARNING: Starting with mod version 2.2 config files are automatically migrated to the new JSON format. Clicking OK will migrate your config files. " +
-                    "This will prevent you from using earlier mod versions with your existing config. Your old config files will be backed up to the configs/old/ directory. Continue?", "ChaosModV", MessageBoxButton.OKCancel, MessageBoxImage.Warning)
+                if (MessageBox.Show("ВНИМАНИЕ: начиная с версии 2.2 файлы настроек автоматически переводятся в новый формат JSON. Нажмите OK, чтобы выполнить перенос. " +
+                    "После этого текущие настройки нельзя будет использовать в старых версиях мода. Старые файлы будут сохранены в configs/old/. Продолжить?", "ChaosModV", MessageBoxButton.OKCancel, MessageBoxImage.Warning)
                  != MessageBoxResult.OK)
                     return;
             }
@@ -413,19 +415,19 @@ namespace ConfigApp
 
             OptionsManager.DeleteCompatFiles();
 
-            MessageBox.Show("Saved config!\nMake sure to press CTRL + L in-game twice if mod is already running to reload the config.", "ChaosModV", MessageBoxButton.OK, MessageBoxImage.Information);
+            MessageBox.Show("Настройки сохранены!\nЕсли мод уже запущен, нажмите CTRL + L в игре два раза, чтобы перезагрузить конфигурацию.", "ChaosModV", MessageBoxButton.OK, MessageBoxImage.Information);
         }
 
         private void OnUserResetClick(object sender, RoutedEventArgs e)
         {
-            MessageBoxResult result = MessageBox.Show("Are you sure you want to reset your config?", "ChaosModV",
+            MessageBoxResult result = MessageBox.Show("Точно сбросить все настройки?", "ChaosModV",
                 MessageBoxButton.YesNo, MessageBoxImage.Question);
 
             if (result == MessageBoxResult.Yes)
             {
                 OptionsManager.ResetFiles();
 
-                result = MessageBox.Show("Do you want to reset your voting settings too?", "ChaosModV",
+                result = MessageBox.Show("Сбросить также настройки голосования?", "ChaosModV",
                     MessageBoxButton.YesNo, MessageBoxImage.Question);
 
                 if (result == MessageBoxResult.Yes)
@@ -433,7 +435,7 @@ namespace ConfigApp
 
                 Init();
 
-                MessageBox.Show("Config has been reverted to default settings!", "ChaosModV", MessageBoxButton.OK, MessageBoxImage.Information);
+                MessageBox.Show("Настройки возвращены к значениям по умолчанию!", "ChaosModV", MessageBoxButton.OK, MessageBoxImage.Information);
             }
         }
 

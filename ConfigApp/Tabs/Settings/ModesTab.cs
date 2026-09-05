@@ -1,4 +1,4 @@
-﻿using System.Windows;
+using System.Windows;
 using System.Windows.Controls;
 
 namespace ConfigApp.Tabs.Settings
@@ -12,8 +12,8 @@ namespace ConfigApp.Tabs.Settings
         };
         private static readonly Dictionary<DispatchModeType, string> DispatchModes = new()
         {
-            { DispatchModeType.Time, "Time"},
-            { DispatchModeType.Distance, "Distance" }
+            { DispatchModeType.Time, "Время"},
+            { DispatchModeType.Distance, "Расстояние" }
         };
 
         private ComboBox? m_DispatchMode = null;
@@ -72,7 +72,7 @@ namespace ConfigApp.Tabs.Settings
             grid.PushNewColumn(new GridLength());
 
             var headerGrid = createCommonGrid();
-            headerGrid.PushRowSpacedPair("Effect dispatch mode", m_DispatchMode = new ComboBox()
+            headerGrid.PushRowSpacedPair("Режим запуска эффектов", m_DispatchMode = new ComboBox()
             {
                 Width = 80f,
                 Height = 25f,
@@ -88,28 +88,28 @@ namespace ConfigApp.Tabs.Settings
             grid.PopRow();
 
             m_TimeGrid = createCommonGrid();
-            m_TimeGrid.PushRowSpacedPair("New effect timer (in seconds)", m_EffectDispatchTimer = Utils.GenerateCommonNumericOnlyTextBox());
-            m_TimeGrid.PushRowSpacedPair("Timed effect duration (in seconds)", m_TimedEffectDuration = Utils.GenerateCommonNumericOnlyTextBox());
+            m_TimeGrid.PushRowSpacedPair("Новый эффект каждые (сек.)", m_EffectDispatchTimer = Utils.GenerateCommonNumericOnlyTextBox());
+            m_TimeGrid.PushRowSpacedPair("Длительность временного эффекта (сек.)", m_TimedEffectDuration = Utils.GenerateCommonNumericOnlyTextBox());
             m_TimeGrid.PopRow();
-            m_TimeGrid.PushRowSpacedPair("Short timed effect duration (in seconds)", m_ShortTimedEffectDuration = Utils.GenerateCommonNumericOnlyTextBox());
+            m_TimeGrid.PushRowSpacedPair("Длительность короткого эффекта (сек.)", m_ShortTimedEffectDuration = Utils.GenerateCommonNumericOnlyTextBox());
             body.Children.Add(m_TimeGrid.Grid);
 
             m_DistanceGrid = createCommonGrid();
-            m_DistanceGrid.PushRowSpacedPair("Distance to activate effect (in meters)", m_DistanceBasedDispatchDistance = Utils.GenerateCommonNumericOnlyTextBox());
-            m_DistanceGrid.PushRowSpacedPair("Type of travel distance", m_DistanceBasedDispatchType = new ComboBox()
+            m_DistanceGrid.PushRowSpacedPair("Расстояние для запуска эффекта (метры)", m_DistanceBasedDispatchDistance = Utils.GenerateCommonNumericOnlyTextBox());
+            m_DistanceGrid.PushRowSpacedPair("Способ подсчёта расстояния", m_DistanceBasedDispatchType = new ComboBox()
             {
                 Width = 120f,
                 Height = 25f,
                 ItemsSource = new string[]
                 {
-                        "Distance",
-                        "Displacement"
+                        "Пройденный путь",
+                        "Перемещение"
                 }
             });
             body.Children.Add(m_DistanceGrid.Grid);
 
             var footerGrid = createCommonGrid();
-            footerGrid.PushRowSpacedPair("Enable Crossing Challenge™", m_EnableCrossingChallenge = Utils.GenerateCommonCheckBox(), "Set respawn and finish points on the map. Reach the finish point without dying to win.");
+            footerGrid.PushRowSpacedPair("Включить Crossing Challenge™", m_EnableCrossingChallenge = Utils.GenerateCommonCheckBox(), "Установите на карте точки старта и финиша. Доберитесь до финиша, не погибнув.");
             grid.PushRowElement(footerGrid.Grid);
 
             scrollViewer.Content = grid.Grid;

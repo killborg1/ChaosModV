@@ -1,4 +1,4 @@
-﻿namespace ConfigApp.Workshop
+namespace ConfigApp.Workshop
 {
     using System;
     using System.Collections.Generic;
@@ -88,7 +88,7 @@
                     }
                     catch (JsonException)
                     {
-                        throw new Exception("Submission settings file is corrupt, assuming default settings!");
+                        throw new Exception("Файл настроек работы повреждён. Используются настройки по умолчанию!");
                     }
 
                 foreach (var file in Directory.EnumerateFiles(SubmissionDirectory, "*", SearchOption.AllDirectories))

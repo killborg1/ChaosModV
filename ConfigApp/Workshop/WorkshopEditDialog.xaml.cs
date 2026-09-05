@@ -1,4 +1,4 @@
-﻿using System.ComponentModel;
+using System.ComponentModel;
 using System.Windows;
 
 namespace ConfigApp
@@ -83,12 +83,12 @@ namespace ConfigApp
 
             if (m_DialogMode == WorkshopEditDialogMode.Install)
             {
-                Title = "Install Submission";
+                Title = "Установка работы";
 
-                files_info_text.Text = "This submission contains the following files";
+                files_info_text.Text = "Эта работа содержит следующие файлы";
                 install_confirm_text.Visibility = Visibility.Visible;
                 button_yes.Visibility = Visibility.Visible;
-                button_save_or_no.Content = "No";
+                button_save_or_no.Content = "Нет";
             }
 
             TreeMenuItem generateItem(string text, TreeMenuItem? parent = null, bool showCheckbox = true)
@@ -99,9 +99,9 @@ namespace ConfigApp
                 return item;
             }
 
-            var luaParentItem = generateItem("Scripts");
-            var mp3ParentItem = generateItem("Sounds");
-            var txtParentItem = generateItem("Text Files", showCheckbox: false);
+            var luaParentItem = generateItem("Скрипты");
+            var mp3ParentItem = generateItem("Звуки");
+            var txtParentItem = generateItem("Текстовые файлы", showCheckbox: false);
 
             var parentFolderItems = new Dictionary<string, TreeMenuItem>();
 
@@ -139,7 +139,7 @@ namespace ConfigApp
                         if (!Effects.EffectsMap.ContainsKey(effectId) && itemName.Length > 4)
                             effectId = itemName[..^4];
                         if (Effects.EffectsMap.ContainsKey(effectId))
-                            itemName += $" ({Effects.EffectsMap[effectId].Name})";
+                            itemName += $" ({RussianEffectNames.Get(effectId, Effects.EffectsMap[effectId].Name)})";
                     }
 
                     return itemName;
@@ -199,7 +199,7 @@ namespace ConfigApp
                         }
                         catch (Win32Exception)
                         {
-                            MessageBox.Show("Error: File not found", "ChaosModV", MessageBoxButton.OK, MessageBoxImage.Error);
+                            MessageBox.Show("Ошибка: файл не найден", "ChaosModV", MessageBoxButton.OK, MessageBoxImage.Error);
                         }
                     }
                 };

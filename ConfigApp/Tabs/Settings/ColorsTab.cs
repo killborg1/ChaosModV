@@ -1,4 +1,4 @@
-﻿using System.Windows;
+using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Media;
 using Xceed.Wpf.Toolkit;
@@ -38,11 +38,11 @@ namespace ConfigApp.Tabs.Settings
             grid.PushNewColumn(new GridLength(10f));
             grid.PushNewColumn(new GridLength());
 
-            grid.PushRowSpacedPair("Timer bar color", m_TimerBarColor = GenerateCommonColorPicker(Color.FromRgb(0x40, 0x40, 0xFF)));
+            grid.PushRowSpacedPair("Цвет полосы таймера", m_TimerBarColor = GenerateCommonColorPicker(Color.FromRgb(0x40, 0x40, 0xFF)));
             grid.PopRow();
 
-            grid.PushRowSpacedPair("Effect text color", m_EffectTextColor = GenerateCommonColorPicker(Color.FromRgb(0xFF, 0xFF, 0xFF)));
-            grid.PushRowSpacedPair("Effect timer bar color", m_EffectTimerBarColor = GenerateCommonColorPicker(Color.FromRgb(0xB4, 0xB4, 0xB4)));
+            grid.PushRowSpacedPair("Цвет текста эффектов", m_EffectTextColor = GenerateCommonColorPicker(Color.FromRgb(0xFF, 0xFF, 0xFF)));
+            grid.PushRowSpacedPair("Цвет таймера активного эффекта", m_EffectTimerBarColor = GenerateCommonColorPicker(Color.FromRgb(0xB4, 0xB4, 0xB4)));
             grid.PopRow();
 
             scrollViewer.Content = grid.Grid;

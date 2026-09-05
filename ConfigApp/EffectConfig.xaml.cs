@@ -1,4 +1,4 @@
-﻿using System.Windows;
+using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Input;
 
@@ -27,7 +27,7 @@ namespace ConfigApp
 
             effectData ??= new EffectData();
 
-            Title = effectInfo.Name;
+            Title = effectId is not null ? RussianEffectNames.Get(effectId, effectInfo.Name) : effectInfo.Name;
 
             m_EffectData = effectData;
             m_IsTimedEffect = effectInfo.IsTimed;
@@ -46,9 +46,9 @@ namespace ConfigApp
                                                          m_EffectData.TimedType != EffectTimedType.Custom;
                 effectconf_timer_type.ItemsSource = new string[]
                 {
-                    "Normal",
-                    "Short",
-                    "Permanent"
+                    "Обычный",
+                    "Короткий",
+                    "Постоянный"
                 };
                 effectconf_timer_type.SelectedIndex = m_EffectData.TimedType.GetValueOrDefault(defaultTimedType) switch
                 {
@@ -66,13 +66,13 @@ namespace ConfigApp
 
             effectconf_effect_weight_mult.ItemsSource = new List<string>()
             {
-                "Default", "1", "2", "3", "4", "5", "6", "7", "8", "9", "10"
+                "По умолчанию", "1", "2", "3", "4", "5", "6", "7", "8", "9", "10"
             };
             effectconf_effect_weight_mult.SelectedIndex = m_EffectData.WeightMult.GetValueOrDefault(0);
 
             effectconf_exclude_voting_state.ItemsSource = new List<string>()
             {
-                "Default", "Disabled", "Enabled"
+                "По умолчанию", "Выключено", "Включено"
             };
             effectconf_exclude_voting_state.SelectedIndex = m_EffectData.ExcludedFromVoting.HasValue
                 ? (m_EffectData.ExcludedFromVoting.Value ? 2 : 1) : 0;
@@ -82,8 +82,8 @@ namespace ConfigApp
 
             if (!string.IsNullOrWhiteSpace(effectId))
                 effectconf_mp3_label.Text = $@"
-                    Sound to play when this effect gets activated: chaosmod/sounds/{effectId}.mp3
-                    Or create the following folder and drop mp3 files in there to play a random one: chaosmod/sounds/{effectId}
+                    Звук при запуске эффекта: chaosmod/sounds/{effectId}.mp3
+                    Или создайте эту папку и положите в неё MP3-файлы для случайного воспроизведения: chaosmod/sounds/{effectId}
                 ";
 
             // Meta Effect Handling
@@ -119,7 +119,7 @@ namespace ConfigApp
                 effectconf_effect_shortcut_input.IsEnabled = true;
 
                 if (savedWin32Key <= 0)
-                    effectconf_effect_shortcut_input.Text = "None";
+                    effectconf_effect_shortcut_input.Text = "Нет";
                 else
                 {
                     Key key = KeyInterop.KeyFromVirtualKey(savedWin32Key % 256);
@@ -159,7 +159,7 @@ namespace ConfigApp
 
             if (key == Key.Escape || key == Key.Back)
             {
-                effectconf_effect_shortcut_input.Text = "None";
+                effectconf_effect_shortcut_input.Text = "Нет";
                 m_EffectShortcut = 0;
                 return;
             }
