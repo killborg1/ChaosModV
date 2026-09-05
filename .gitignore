@@ -343,3 +343,11 @@ build/
 ChaosMod/CMakePresets.json
 Installer/src/
 Installer/dst/
+
+# Russian localization patch temporary files
+*.ru_backup_*
+*.configapp_ru_backup_*
+/effects.json
+/runtime_ru.json
+/patch_runtime_ru.py
+/patch_configapp_ru.py
