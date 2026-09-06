@@ -6,7 +6,7 @@
 
 #include <string_view>
 
-__forceinline void DisplayHelpText(const std::string_view label, const std::string &text,
+__forceinline void DisplayHelpTextWithLabel(const std::string_view label, const std::string &text,
                                    std::uint8_t durationSecs = 0)
 {
 	Hooks::AddCustomLabel(label, text);

@@ -16,7 +16,7 @@ static void OnTick()
 	if (!IS_PED_IN_ANY_VEHICLE(playerPed, false) || !IS_VEHICLE_ON_ALL_WHEELS(veh))
 		return;
 
-	DisplayHelpText("CM_RAMP_JAM_HELP", "Нажми ~INPUT_JUMP~ в машине, чтобы сделать крутой прыжок");
+	DisplayHelpTextWithLabel("CM_RAMP_JAM_HELP", "Нажми ~INPUT_JUMP~ в машине, чтобы сделать крутой прыжок");
 
 	if (IS_CONTROL_JUST_PRESSED(0, 22))
 	{
