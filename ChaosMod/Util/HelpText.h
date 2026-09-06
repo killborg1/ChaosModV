@@ -6,6 +6,26 @@
 
 #include <string_view>
 
+__forceinline void DisplayHelpText(const std::string_view label, const std::string &text,
+                                   std::uint8_t durationSecs = 0)
+{
+	Hooks::AddCustomLabel(label, text);
+	if (durationSecs == 0)
+	{
+		if (!IS_HELP_MESSAGE_BEING_DISPLAYED()
+		    || (BEGIN_TEXT_COMMAND_IS_THIS_HELP_MESSAGE_BEING_DISPLAYED(label.data()),
+		        END_TEXT_COMMAND_IS_THIS_HELP_MESSAGE_BEING_DISPLAYED(0)))
+		{
+			BEGIN_TEXT_COMMAND_DISPLAY_HELP(label.data());
+			END_TEXT_COMMAND_DISPLAY_HELP(0, false, false, 0);
+		}
+	}
+	else if (ComponentExists<HelpTextQueue>())
+	{
+		GetComponent<HelpTextQueue>()->DisplayLabel(label, durationSecs);
+	}
+}
+
 __forceinline void DisplayHelpText(const std::string &text, std::uint8_t durationSecs = 0)
 {
 	Hooks::AddCustomLabel(text, text);

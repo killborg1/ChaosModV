@@ -199,7 +199,7 @@ void Voting::OnRun()
 				{
 					auto match = (std::ostringstream() << m_VoteablePrefix << (!m_AlternatedVotingRound ? 4 : 8)).str();
 					m_EffectChoices.push_back(
-					    std::make_unique<ChoosableEffect>(EffectIdentifier(), "Random Effect", match));
+					    std::make_unique<ChoosableEffect>(EffectIdentifier(), "Случайный эффект", match));
 				}
 
 				break;
