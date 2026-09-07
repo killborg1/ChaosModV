@@ -32,6 +32,11 @@ static void OnStart()
 	SET_PED_INTO_VEHICLE(playerPed, veh, -2);
 
 	Ped jesus = CREATE_PED_INSIDE_VEHICLE(veh, 4, modelHash, -1, true, false);
+	CurrentEffect::SetEffectSoundPlayOptions(
+	    { .PlayType = EffectSoundPlayType::FollowEntity,
+	      .PlayFlags = EffectSoundPlayFlags_Looping,
+	      .Entity = jesus });
+
 	SET_PED_RELATIONSHIP_GROUP_HASH(jesus, relationshipGroup);
 
 	SET_ENTITY_PROOFS(jesus, true, false, false, false, false, false, false, false);
