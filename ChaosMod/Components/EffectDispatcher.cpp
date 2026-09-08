@@ -62,8 +62,12 @@ static void _DispatchEffect(EffectDispatcher *effectDispatcher, const EffectDisp
 			if (entry.Id != "misc_fakecrash")
 				GetComponent<EffectSoundManager>()->PlaySoundFile("global_effectdispatch");
 
-			// Play a sound if corresponding .mp3 file exists
-			activeEffect.SoundId = GetComponent<EffectSoundManager>()->PlaySoundFile(effectData.Id);
+			// Play per-effect sound according to chaosmod/configs/sound_chances.json.
+			// The global dispatch sound above is intentionally unaffected.
+			const int soundChance = g_OptionsManager.GetSoundChance(effectData.Id.Id());
+			if (soundChance >= 100
+			    || (soundChance > 0 && g_RandomNoDeterm.GetRandomInt(1, 100) <= soundChance))
+				activeEffect.SoundId = GetComponent<EffectSoundManager>()->PlaySoundFile(effectData.Id);
 		}
 	};
 
