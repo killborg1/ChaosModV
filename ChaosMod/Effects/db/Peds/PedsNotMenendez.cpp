@@ -6,6 +6,7 @@
 
 #include "Effects/Register/RegisterEffect.h"
 #include "Memory/Audio.h"
+#include "Components/EffectSound/EffectSoundManager.h"
 #include <set>
 
 CHAOS_VAR std::set<Ped> deadPeds;
@@ -13,6 +14,9 @@ CHAOS_VAR std::set<Ped> deadPeds;
 static void OnStart()
 {
 	deadPeds = {};
+	for (Ped ped : GetAllPeds())
+		if (IS_ENTITY_DEAD(ped, false))
+			deadPeds.insert(ped);
 }
 
 static void OnTick()
@@ -33,6 +37,9 @@ static void OnTick()
 	if (flag && curTick - lastTick >= 2000)
 	{
 		lastTick          = curTick;
+
+		if (auto *soundManager = GetComponent<EffectSoundManager>(); soundManager && soundManager->PlaySoundFile("kenny_death"))
+			return;
 
 		Vector3 playerPos = GET_ENTITY_COORDS(PLAYER_PED_ID(), false);
 		if (IsLegacy())
