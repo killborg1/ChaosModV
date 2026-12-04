@@ -44,7 +44,7 @@ static void OnTick()
 		{
 			LOG("[Killborg] Kenny: native speech requested");
 			// PLAY_AMBIENT_SPEECH_FROM_POSITION_NATIVE
-			invoke<Void>(0xED640017ED337E45ULL, "BUDDY_DOWN", "s_m_y_blackops_01_white_mini_01",
+			invoke<Void, const char*, const char*, float, float, float, const char*>(0xED640017ED337E45ULL, "BUDDY_DOWN", "s_m_y_blackops_01_white_mini_01",
 			             playerPos.x, playerPos.y, playerPos.z, "SPEECH_PARAMS_FORCE_SHOUTED");
 		}
 	}
