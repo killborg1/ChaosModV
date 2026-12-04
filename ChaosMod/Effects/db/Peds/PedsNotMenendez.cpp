@@ -35,8 +35,18 @@ static void OnTick()
 		lastTick          = curTick;
 
 		Vector3 playerPos = GET_ENTITY_COORDS(PLAYER_PED_ID(), false);
-		Memory::PlayAmbientSpeechAtCoordsWithIndex("BUDDY_DOWN", "s_m_y_blackops_01_white_mini_01", playerPos, 2,
-		                                           "SPEECH_PARAMS_FORCE_SHOUTED");
+		if (IsLegacy())
+		{
+			Memory::PlayAmbientSpeechAtCoordsWithIndex("BUDDY_DOWN", "s_m_y_blackops_01_white_mini_01",
+			                                           playerPos, 2, "SPEECH_PARAMS_FORCE_SHOUTED");
+		}
+		else
+		{
+			LOG("[Killborg] Kenny: native speech requested");
+			// PLAY_AMBIENT_SPEECH_FROM_POSITION_NATIVE
+			invoke<Void>(0xED640017ED337E45ULL, "BUDDY_DOWN", "s_m_y_blackops_01_white_mini_01",
+			             playerPos.x, playerPos.y, playerPos.z, "SPEECH_PARAMS_FORCE_SHOUTED");
+		}
 	}
 }
 
