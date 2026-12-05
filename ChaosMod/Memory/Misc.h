@@ -27,7 +27,7 @@ namespace Memory
 			searched = true;
 
 			Handle handle = FindPattern("E8 ? ? ? ? C6 05 ? ? ? ? ? 48 83 C4 58",
-			                            "e8 ? ? ? ? c6 05 ? ? ? ? ? 48 83 c4 ? c3 90 e9 ? ? ? ? c6 05");
+			                            "E8 B2 D0 6C 00 C6 05 6B B7 91 03 00 48 83 C4 48 C3 E9 53 07 21 05 90 C6 05 59 B7 91 03 01 C3");
 			if (!handle.IsValid())
 			{
 				LOG("[Killborg] No Sky: pattern NOT FOUND");
